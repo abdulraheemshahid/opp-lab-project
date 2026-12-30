@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "GymPulse • Run local app",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/gympulse.py",
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -2,3 +2,8 @@ members.json
 __pycache__/
 .venv/
 .DS_Store
+data/
+*.sqlite*
+*.db
+*.pyc
+.env

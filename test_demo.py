@@ -2,11 +2,17 @@ import os
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from streamlit.testing.v1 import AppTest
+try:
+    from streamlit.testing.v1 import AppTest
+except ModuleNotFoundError as error:
+    if error.name != "streamlit":
+        raise
+    AppTest = None
 
 APP = str(Path(__file__).resolve().with_name("app.py"))
 
 
+@unittest.skipIf(AppTest is None, "Optional Week 3 Streamlit test")
 class Demo(unittest.TestCase):
     def test_week_three(self):
         folder = TemporaryDirectory()
